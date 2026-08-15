@@ -1,0 +1,95 @@
+
+nav{
+    padding: 10px 2%;
+    justify-content: space-between;
+    box-shadow: 0px 0px 10px black;
+    background-color: #fff;
+    position:fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    height: 50px;
+   
+}
+.nav-left .menu{
+    width: 30px;
+    margin-right: 25px;
+    height: 22px;
+}
+.logo{
+    height: 32px;
+   border-radius: 10px;
+}
+.nav-middle .search-box{
+    width: 450px;
+    border: 1px solid #ccc;
+    margin-right: 15px;
+    padding: 8px 12px;
+    border-radius: 25px;
+    height: 40px;
+}
+.nav-middle .search-box input{
+    font-size: 1.2rem;
+    width: auto;
+    border: 0;
+    outline: 0;
+    background-color:transparent;
+}
+.nav-middle .search-box img{
+    width: 30px;
+    height: 30px;
+}
+.search-suggestions{
+    position: absolute;
+    top: 58px;
+    left: 10px;
+    right: 10px;
+    transform: none;
+    width: auto;
+    background: #fff;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    border-radius: 8px;
+    z-index: 20;
+    max-height: 320px;
+    overflow-y: auto;
+}
+.suggestion-item{
+    display: flex;
+    gap: 12px;
+    padding: 10px;
+    align-items: center;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+}
+.suggestion-item:hover{
+    background: #f7f7f7;
+}
+.s-thumb{
+    width: 80px;
+    height: 45px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+.s-meta{flex:1;}
+.s-title{font-size:0.95rem; font-weight:600; color:#111}
+.s-channel{font-size:0.8rem; color:#666; margin-top:4px}
+.nav-right img{
+    width: 30px;
+    height: 25px;
+    margin-right: 25px;
+}
+.user-icon{
+    border-radius: 100px;
+}
+
+@media (max-width: 900px){
+    nav{ padding: 8px 10px; height: 56px }
+    .nav-left .menu{ width: 26px; margin-right: 12px }
+    .logo{ height: 28px }
+    .nav-middle{ flex: 1; margin: 0 8px }
+    .nav-middle .search-box{ width: 100%; margin-right: 0; padding: 6px 10px }
+    .nav-middle .search-box input{ font-size: 1rem }
+    .nav-right img{ width: 22px; height: 20px; margin-right: 10px }
+    .search-suggestions{ top: 64px; left: 1px; right: 1px }
+}

@@ -1,0 +1,11 @@
+.container {
+  margin-left: 250px; 
+  padding: 20px;
+  padding-top: 80px; /* leave space for fixed navbar */
+  transition: margin-left 0.3s ease;
+
+}
+.large-container {
+  margin-left: 80px; 
+  padding-left: 7%;
+}

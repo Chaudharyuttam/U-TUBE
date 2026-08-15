@@ -1,0 +1,236 @@
+
+.play-video {
+    /* make the main player column centered with a max width so it doesn't occupy entire row */
+    flex-basis: 0; /* let flexbox allocate remaining space */
+    flex-grow: 1;
+    max-width: 900px;
+    padding: 24px;
+    transition: margin-left 0.3s ease;
+    margin-left: 0;
+    background: linear-gradient(180deg, #ffffff 0%, #fbfbfd 100%);
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(20,20,40,0.06);
+}
+
+.play-video.expand {
+ 
+    flex-basis: 65%;
+}
+
+.play-video video{
+    width: 10%;
+    border-radius: 10px;
+}
+
+.play-video iframe{
+    width: 100%;
+    max-width: 100%;
+    max-height: 60vh;
+    height: 520px;
+    border-radius: 12px;
+    display: block;
+    background: #000;
+    box-shadow: 0 8px 30px rgba(10,10,30,0.12);
+}
+
+.play-video h3{
+    margin-top: 18px;
+    font-weight: 700;
+    font-size: 22px;
+    color: #111827;
+}
+
+.play-video-info{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.play-video-info img{
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+}
+
+.play-video-info .meta { color: #666 }
+
+/* Action buttons (like / dislike / share / save) */
+.play-video-info .actions{
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+.play-video-info .actions span{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: linear-gradient(90deg,#f8fafc,#eef2ff);
+    border-radius: 999px;
+    font-weight: 600;
+    color: #374151;
+    cursor: pointer;
+    border: 1px solid rgba(15,23,42,0.04);
+}
+.play-video-info .actions span img{ width:18px; height:18px }
+
+.play-video hr{
+    border: 0;
+    height: 1px;
+    background: #e6e9ef;
+    margin: 16px 0;
+}
+
+.publisher{
+    display: flex;
+    align-items: center;
+    margin-top:20px ;
+    padding: 12px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(10,10,30,0.04);
+}
+
+.publisher div{
+    flex: 1;
+    line-height: 18px;
+}
+
+.publisher img{
+    width: 48px;
+    height: 48px;
+    border-radius:50% ;
+    object-fit: cover;
+}
+
+.publisher div p{
+    color: #000;
+    font-weight: 700;
+    font-size: 16px;
+    padding-left: 18px;
+}
+
+.publisher div  span{
+    font-size: 13px;
+    color: #6b7280;
+    padding-left: 18px;
+}
+
+.publisher button{
+    background: linear-gradient(90deg,#ef4444,#dc2626);
+    color: #fff;
+    padding: 8px 20px;
+    border: 0;
+    outline: 0;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(220,38,38,0.14);
+}
+
+.vid-description{
+    padding-left: 0px;
+    margin: 15px 0;
+    background: #fff;
+    padding: 16px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(10,10,30,0.04);
+}
+
+.vid-description p{
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #374151;
+}
+
+.vid-description h4{
+    font-size: 14px;
+    color: #6b7280;
+    margin-top: 15px;
+}
+
+.comment{
+    display: flex;
+    align-items: flex-start;
+    margin-top: 16px;
+    padding: 12px;
+    background: #fff;
+    border-radius: 8px;
+    gap: 12px;
+}
+
+.comment img{
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    margin-top: 4px;
+    object-fit: cover;
+}
+
+.comment h3{
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.comment h3 span{
+    font-size: 12px;
+    color: #6b7280;
+    font-weight: 600;
+    margin-left: 8px;
+}
+
+.comment-action{
+    display: flex;
+    align-items: center;
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+.comment-action img{
+    border-radius: 0;
+    width: 25px;
+    height: 18px;
+    margin-right: 5px;
+}
+
+.comment-action span{
+    margin-top: 0;
+    margin-right: 10px;
+    color: #6b7280;
+}
+
+/* make comments text clearer */
+.comment p{
+    color: #374151;
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+@media (max-width: 900px) {
+    .play-video iframe{ height: 260px }
+    .play-video { flex-basis: 100%; padding: 12px; max-width: none }
+    .publisher{ padding: 10px; flex-direction: row }
+    .vid-description{ padding: 12px }
+    .play-video h3{ font-size: 18px }
+}
+
+@media (max-width: 480px){
+    .play-video iframe{ height: 200px }
+    .play-video { padding: 10px }
+    .play-video h3{ font-size: 16px }
+    .play-video-info .actions span{ padding: 6px 8px; font-size: 13px }
+}
+
+/* ensure the player appears before the recommended list on small screens */
+@media (max-width: 1000px){
+    .play-video{ order: 0 }
+    .recomended{ order: 1 }
+}
+
+.play-video-wrapper{
+    padding-top: 80px; /* space for navbar */
+    padding-bottom: 24px;
+}

@@ -1,0 +1,79 @@
+.recomended{
+    width: 420px; 
+    flex: 0 0 420px;
+    align-self: flex-start; 
+    position: sticky;
+    top: 100px; 
+    padding-left: 8px;
+    max-height: calc(100vh - 160px); 
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-right: 6px;
+}
+.side-video-list{
+    display: flex;
+    gap: 14px;
+    margin-bottom: 16px;
+    align-items: flex-start;
+    padding: 6px 6px;
+    border-radius: 8px;
+    transition: background 0.15s ease;
+}
+.side-video-list:hover{ background: rgba(0,0,0,0.02) }
+.side-video-list img{
+    height: 90px;
+    width: 160px;
+    border-radius: 8px;
+    flex: 0 0 160px;
+    object-fit: cover;
+}
+.thumb-wrap{ position: relative; display: inline-block }
+.thumb-wrap img{ display: block }
+.duration{
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    background: rgba(0,0,0,0.85);
+    color: #fff;
+    font-size: 12px;
+    padding: 4px 6px;
+    border-radius: 4px;
+}
+.vid-info{
+    flex: 1 1 auto;
+}
+.vid-info h4{
+    font-size: 14px;
+    margin-bottom: 6px;
+    line-height: 1.2;
+    max-height: 2.6em; 
+    overflow: hidden;
+}
+.meta-small{ font-size: 12px; color: #6b7280; margin-top:6px }
+
+/* scrollbar styling */
+.recomended::-webkit-scrollbar{ width: 10px }
+.recomended::-webkit-scrollbar-track{ background: transparent }
+.recomended::-webkit-scrollbar-thumb{ background: rgba(0,0,0,0.12); border-radius: 8px }
+
+@media (max-width: 1000px){
+    .recomended{
+        position: static; /* disable sticky on smaller screens */
+        width: 100%;
+        flex: 0 0 auto;
+        max-height: none;
+        overflow: visible;
+    padding-left: 0;
+    padding-top: 16px;
+    border-top: 1px solid #eee;
+    margin-top: 18px;
+    }
+    .side-video-list img{ height: 84px; width: 140px; flex: 0 0 140px }
+}
+
+@media (max-width: 480px){
+    .side-video-list{ gap: 8px; padding: 4px }
+    .side-video-list img{ height: 68px; width: 110px; flex: 0 0 110px }
+    .recomended{ width: 100%; padding-right: 0 }
+    .meta-small{ font-size: 11px }
+}
